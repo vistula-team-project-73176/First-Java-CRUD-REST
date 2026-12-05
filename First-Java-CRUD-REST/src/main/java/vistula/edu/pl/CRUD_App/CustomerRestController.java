@@ -62,6 +62,14 @@ public class CustomerRestController {
         return ResponseEntity.noContent().build();
     }
 
+    @GetMapping("/statistics")
+public Map<String, Object> statistics() {
+    Map<String, Object> body = new LinkedHashMap<>();
+    body.put("totalCustomers", repository.count());
+    body.put("contributorStudentId", "73484");
+    return body;
+}
+
     private void validate(Customer c) {
         if (c == null || isBlank(c.getFirstName()) || isBlank(c.getLastName())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
