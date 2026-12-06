@@ -6,7 +6,7 @@ Spring Boot + Vaadin CRUD application for customers, extended with a REST API (J
 The Vaadin GUI (http://localhost:8080) and the REST API use the same `CustomerRepository`, so they share the same data.
 
 ## Run
-Requirements: JDK (version set in `pom.xml`), no separate Maven install needed.
+Requirements: JDK (version set in `First-Java-CRUD-REST/pom.xml`), no separate Maven install needed.
 
     ./mvnw spring-boot:run        # Windows: mvnw.cmd spring-boot:run
 
@@ -34,11 +34,11 @@ App: http://localhost:8080  (GUI)  |  API base: http://localhost:8080/api
     curl http://localhost:8080/api/customers/9999        # 404
     curl http://localhost:8080/api/customers/statistics
 
-More ready-made requests are in `requests.http` (IntelliJ HTTP Client).
+More ready-made requests are in `First-Java-CRUD-REST/requests.http` (IntelliJ HTTP Client).
 
 ## Screenshots
-See the `doc/` directory.
+See the `First-Java-CRUD-REST/doc` directory.
 
 ## Pull Requests
-- Partner's PR (statistics endpoint in this repo): LINK
-- My PR (statistics endpoint in partner's repo): LINK
+- Partner's PR (statistics endpoint in this repo): https://github.com/vistula-team-project-73176/First-Java-CRUD-REST/pull/1
+- My PR (statistics endpoint in partner's repo): https://github.com/vistula-team-project-73484/First-Java-CRUD-REST/pull/2

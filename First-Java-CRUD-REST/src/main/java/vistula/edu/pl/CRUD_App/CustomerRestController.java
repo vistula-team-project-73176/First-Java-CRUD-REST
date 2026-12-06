@@ -63,12 +63,17 @@ public class CustomerRestController {
     }
 
     @GetMapping("/statistics")
-public Map<String, Object> statistics() {
-    Map<String, Object> body = new LinkedHashMap<>();
-    body.put("totalCustomers", repository.count());
-    body.put("contributorStudentId", "73484");
-    return body;
-}
+    public CustomerStatistics getStatistics() {
+        return new CustomerStatistics(
+                repository.count(),
+                "73484"
+        );
+    }
+
+    public record CustomerStatistics(
+            long totalCustomers,
+            String contributorStudentId
+    ) {}
 
     private void validate(Customer c) {
         if (c == null || isBlank(c.getFirstName()) || isBlank(c.getLastName())) {
